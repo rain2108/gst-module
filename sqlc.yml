@@ -1,0 +1,12 @@
+version: "2"
+sql:
+  - engine: "postgresql"
+    queries: "internal/adapters/database/queries/"
+    schema: "internal/adapters/database/migration/"
+    gen:
+      go:
+        package: "db"
+        out: "internal/adapters/database/sqlc/"
+        overrides:
+          - db_type: "numeric"
+            go_type: "float64"
