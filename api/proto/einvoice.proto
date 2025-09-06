@@ -1,0 +1,44 @@
+syntax = "proto3";
+
+package einvoice;
+
+option go_package = "thepixpivot.com/erp/gst-module/api/proto";
+
+import "google/protobuf/timestamp.proto";
+
+// The GstService provides methods for managing GST-related documents.
+service GstService {
+  // GenerateEInvoice creates a new electronic invoice.
+  rpc GenerateEInvoice(GenerateEInvoiceRequest) returns (EInvoice);
+  // GetEInvoice retrieves an existing electronic invoice by its ID.
+  rpc GetEInvoice(GetEInvoiceRequest) returns (EInvoice);
+}
+
+// Represents a full E-Invoice object.
+message EInvoice {
+  string id = 1;
+  string invoice_number = 2;
+  google.protobuf.Timestamp invoice_date = 3;
+  string supplier_gstin = 4;
+  string receiver_gstin = 5;
+  double taxable_value = 6;
+  double tax_amount = 7;
+  string hsn_code = 8;
+  string place_of_supply = 9;
+}
+
+// The request message for creating an E-Invoice.
+message GenerateEInvoiceRequest {
+  string invoice_number = 1;
+  string supplier_gstin = 2;
+  string receiver_gstin = 3;
+  double taxable_value = 4;
+  double tax_amount = 5;
+  string hsn_code = 6;
+  string place_of_supply = 7;
+}
+
+// The request message for retrieving an E-Invoice by its ID.
+message GetEInvoiceRequest {
+  string id = 1;
+}
